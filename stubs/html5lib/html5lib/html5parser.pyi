@@ -13,9 +13,19 @@ def parse(
 @overload
 def parse(doc: _InputStream, treebuilder: str, namespaceHTMLElements: bool = True, **kwargs): ...
 
+@overload
+def parseFragment(
+    doc: _InputStream,
+    container: str = "div",
+    treebuilder: Literal["etree"] = "etree",
+    namespaceHTMLElements: bool = True,
+    **kwargs,
+) -> Element: ...
+@overload
 def parseFragment(
     doc: _InputStream, container: str = "div", treebuilder: str = "etree", namespaceHTMLElements: bool = True, **kwargs
 ): ...
+
 def method_decorator_metaclass(function): ...
 
 class HTMLParser:
